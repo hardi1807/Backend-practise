@@ -8,21 +8,29 @@ import {
   deleteUser
 } from "../controller/user.controller.js";
 
+import validate from "../middleware/validate.middleware.js";
+
+import {
+  createUserSchema,
+  updateUserSchema,
+  userIdSchema
+} from "../validators/user.validation.js";
+
 const router = express.Router();
 
-// Create user
-router.post("/", createUser);
+router.post("/", validate(createUserSchema), createUser);
 
-// Get all users
 router.get("/", getAllUsers);
 
-// Get user by ID
-router.get("/:id", getUserById);
+router.get("/:id", validate(userIdSchema, "params"), getUserById);
 
-// Update user
-router.put("/:id", updateUser);
+router.put(
+  "/:id",
+  validate(userIdSchema, "params"),
+  validate(updateUserSchema),
+  updateUser
+);
 
-// Delete user
-router.delete("/:id", deleteUser);
+router.delete("/:id", validate(userIdSchema, "params"), deleteUser);
 
 export default router;
